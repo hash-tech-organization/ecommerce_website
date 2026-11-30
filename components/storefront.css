@@ -106,6 +106,14 @@
   letter-spacing: -.45px;
 }
 
+@font-face {
+  font-family: 'Promise Display';
+  src: url('/fonts/bebas-neue-regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 .promises-section {
   width: 100%;
   max-width: 1200px;
@@ -137,7 +145,34 @@
   background: #fff;
 }
 
+.promise-artwork {
+  position: relative;
+  width: 100%;
+  max-width: 334px;
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+
+.promise-title {
+  position: absolute;
+  top: 27%;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  color: #8f3960;
+  font-family: 'Promise Display', Impact, sans-serif;
+  font-size: 7.2cqw;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 .promise-card img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   max-width: 334px;
@@ -145,6 +180,11 @@
   max-height: 334px;
   aspect-ratio: 1;
   object-fit: contain;
+  clip-path: inset(44% 0 0);
+}
+
+.promise-card--returns img {
+  clip-path: inset(54% 0 0);
 }
 
 @media (max-width: 1199px) {

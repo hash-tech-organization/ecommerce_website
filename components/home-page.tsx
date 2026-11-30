@@ -8,6 +8,8 @@ import { CustomerVoice } from '@/components/customer-voice';
 import { TrustedPartners } from '@/components/trusted-partners';
 import '@/components/home-stats.css';
 
+const promiseTitles = ['Discreet Packaging', 'Fast Shipping', 'Hassle Free Return & Exchange Policy'];
+
 export default function HomePage() {
   return <main id="main-content">
     <h1 className="sr-only">Veloura — Made for your comfort</h1>
@@ -38,8 +40,11 @@ export default function HomePage() {
       <h2 id="promises-heading">Promises</h2>
       <div className="promises-grid">
         {home.promises.map((src, i) => (
-          <div className="promise-card" key={src}>
-            <Image src={src} alt={['Discreet Packaging', 'Fast Shipping', 'Hassle Free Return & Exchange Policy'][i]} width={1200} height={1200} unoptimized loading="lazy" />
+          <div className={`promise-card${i === 2 ? ' promise-card--returns' : ''}`} key={src}>
+            <div className="promise-artwork">
+              <h3 className="promise-title">{promiseTitles[i]}</h3>
+              <Image src={src} alt="" aria-hidden="true" width={1200} height={1200} unoptimized loading="lazy" />
+            </div>
           </div>
         ))}
       </div>
