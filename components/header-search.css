@@ -1,10 +1,10 @@
 .modal.header-search-dialog {
   position: fixed;
-  inset: 0 auto auto 50%;
+  inset: calc(var(--header-height) + 12px) auto auto 50%;
   transform: translateX(-50%);
   width: calc(100% - 10px);
   max-width: 672px;
-  max-height: calc(100dvh - 4px);
+  max-height: calc(100dvh - var(--header-height) - 24px);
   margin: 0;
   border: 1px solid #e2e2e2;
   border-radius: 14px;
@@ -19,7 +19,7 @@
 }
 
 .header-search-dialog .modal-surface {
-  max-height: calc(100dvh - 6px);
+  max-height: calc(100dvh - var(--header-height) - 26px);
   border-radius: 13px;
 }
 
