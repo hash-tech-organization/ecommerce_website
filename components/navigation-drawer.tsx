@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -11,7 +10,6 @@ import './navigation-drawer.css';
 type MenuItem = {
   title: string;
   href?: string;
-  image?: string;
   children?: MenuItem[];
 };
 
@@ -27,7 +25,6 @@ function MenuList({ items, depth = 0, onNavigate, pathname }: {
     {items.map(item => {
       const hasChildren = !!item.children?.length;
       const contents = <>
-        {item.image && <span className={`navigation-drawer__thumbnail${/\/\d+_/.test(item.image) ? ' navigation-drawer__thumbnail--themed' : ''}`}><Image src={item.image} alt="" width={44} height={44} unoptimized /></span>}
         <span className="navigation-drawer__label">{item.title}</span>
         {hasChildren && <svg className="navigation-drawer__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M11 5.5L7 9.5L3 5.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>}
       </>;
@@ -87,7 +84,6 @@ export function NavigationDrawer({ onClose, onGift }: { onClose: () => void; onG
       if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) requestClose();
     }}
   >
-    <svg className="navigation-drawer__theme-filter" aria-hidden="true" focusable="false"><defs><filter id="navigation-dusty-rose" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.2126 -.7152 -.0722 1 0" result="artwork" /><feComponentTransfer in="artwork" result="mask"><feFuncA type="linear" slope="6" intercept="-.2" /></feComponentTransfer><feFlood floodColor="var(--brand)" /><feComposite in2="mask" operator="in" /></filter></defs></svg>
     <div className="navigation-drawer__header"><button className="navigation-drawer__close" type="button" aria-label="Close menu" onClick={requestClose}><Icon name="close" width={16} height={16} /></button></div>
     <div className="navigation-drawer__scroll">
       <nav className="navigation-drawer__navigation" aria-label="Main navigation"><MenuList items={menu} onNavigate={requestClose} pathname={pathname} /></nav>
