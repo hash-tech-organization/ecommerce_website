@@ -1,6 +1,6 @@
 [
   {
-    "title": "New Arrivals 🔥",
+    "title": "New Arrivals",
     "image": "/images/menu/13_e55b95c3-b2d8-43e9-8c66-080ebc48b072.jpg",
     "children": [
       {
@@ -38,7 +38,7 @@
     ]
   },
   {
-    "title": "Winter Collection ❄️",
+    "title": "Winter Collection",
     "image": "/images/menu/14_fa1540d1-4d58-4f89-9df6-03d3f15b6dab.png",
     "children": [
       {
@@ -60,7 +60,7 @@
     ]
   },
   {
-    "title": "Clearance 🚨",
+    "title": "Clearance",
     "href": "/collections/sajiero-clearance-items",
     "image": "/images/menu/13_b1d4251c-7c1b-4769-8276-9a6649516d4b.png"
   },

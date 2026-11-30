@@ -1,0 +1,248 @@
+.modal.header-search-dialog {
+  position: fixed;
+  inset: 0 auto auto 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 10px);
+  max-width: 672px;
+  max-height: calc(100dvh - 4px);
+  margin: 0;
+  border: 1px solid #e2e2e2;
+  border-radius: 14px;
+  overflow: hidden;
+  color: #111;
+  background: #fff;
+}
+
+.header-search-dialog::backdrop {
+  background: #0005;
+  backdrop-filter: blur(1px);
+}
+
+.header-search-dialog .modal-surface {
+  max-height: calc(100dvh - 6px);
+  border-radius: 13px;
+}
+
+.header-search-dialog .modal-heading {
+  display: none;
+}
+
+.header-search {
+  min-width: 0;
+  text-align: left;
+}
+
+.header-search-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 51px;
+  padding: 0 12px 0 16px;
+  border-bottom: 1px solid #ddd;
+}
+
+.header-search-symbol {
+  flex: 0 0 auto;
+  color: #626262;
+}
+
+.header-search-form input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  border-radius: 0;
+  box-shadow: none;
+  color: #111;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.header-search-form input::placeholder {
+  color: #626262;
+  opacity: 1;
+}
+
+.header-search-form input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.header-search-form input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.header-search-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #111;
+  cursor: pointer;
+}
+
+.header-search-content {
+  padding: 24px 20px 26px;
+}
+
+.header-search-content h2 {
+  margin: 0;
+  color: #111;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.header-search-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.header-search-chips button {
+  min-height: 36px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #f3f3f3;
+  color: #111;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.header-search-chips button:hover {
+  background: #e9e9e9;
+}
+
+.header-search-products {
+  margin-top: 12px;
+}
+
+.header-search-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.header-search-product {
+  display: block;
+  min-width: 0;
+  color: #111;
+  text-decoration: none;
+}
+
+.header-search-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #f7f7f7;
+}
+
+.header-search-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.header-search-discount {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: grid;
+  place-items: center;
+  min-width: 55px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #923560;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.header-search-name {
+  overflow: hidden;
+  margin: 6px 0 0;
+  color: #111;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header-search-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 6px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.header-search-price strong {
+  font-weight: 700;
+}
+
+.header-search-price s {
+  color: #923560;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.header-search-empty {
+  grid-column: 1 / -1;
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.header-search-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: #111;
+  font-size: 14px;
+  line-height: 22px;
+  text-underline-offset: 3px;
+}
+
+.header-search-close:focus-visible,
+.header-search-chips button:focus-visible,
+.header-search-product:focus-visible,
+.header-search-all:focus-visible {
+  outline: 2px solid #923560;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .header-search-content {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .header-search-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

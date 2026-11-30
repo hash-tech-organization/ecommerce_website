@@ -9,9 +9,9 @@ const groups = [
   {
     title: 'Shop',
     links: [
-      { title: 'New Arrivals 🔥', href: '/collections/new-arrivals' },
-      { title: 'Winter Collection ❄️', href: '/collections/winter-collection-sajiero' },
-      { title: 'Clearance 🚨', href: '/collections/sajiero-clearance-items' },
+      { title: 'New Arrivals', href: '/collections/new-arrivals' },
+      { title: 'Winter Collection', href: '/collections/winter-collection-sajiero' },
+      { title: 'Clearance', href: '/collections/sajiero-clearance-items' },
       { title: 'PJ Sets', href: '/collections/women-pajama-sets-nightwear-pakistan' },
       { title: 'Bras', href: '/collections/bras-in-pakistan' },
       { title: 'Panties', href: '/collections/women-panties-underwear-pakistan' },

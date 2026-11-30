@@ -18,6 +18,6 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const searchProducts = products.map(p => ({ handle: p.handle, title: p.title, image: p.images[0], price: p.variants[0]?.price || 0 }));
+  const searchProducts = products.map(p => ({ handle: p.handle, title: p.title, image: p.images[0], price: p.variants[0]?.price || 0, compareAt: p.variants[0]?.compareAt || 0 }));
   return <html lang="en" data-scroll-behavior="smooth"><body><StoreProvider searchProducts={searchProducts}>{children}</StoreProvider></body></html>;
 }

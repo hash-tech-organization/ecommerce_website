@@ -10,11 +10,12 @@ import { Footer } from './footer';
 import { EnvelopeGift } from './envelope-gift';
 import { NavigationDrawer } from './navigation-drawer';
 import { SiteHeader } from './site-header';
+import { HeaderSearch } from './header-search';
 
 type Store = { items: CartItem[]; add: (product: ProductCardData, variant: Variant, quantity?: number, openBag?: boolean) => void; update: (id: number, quantity: number) => void; clear: () => void; openCart: () => void; quickAdd: (product: ProductCardData) => void };
 const StoreContext = createContext<Store | null>(null);
 export function useStore() { const context = useContext(StoreContext); if (!context) throw new Error('Store provider missing'); return context; }
-export type SearchProduct = { handle: string; title: string; image: string; price: number };
+export type SearchProduct = { handle: string; title: string; image: string; price: number; compareAt: number };
 
 export function Modal({ title, onClose, side = 'center', children, className = '' }: { title: string; onClose: () => void; side?: 'left' | 'right' | 'center' | 'top'; children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -58,19 +59,12 @@ export function StoreProvider({ children, searchProducts }: { children: React.Re
     <button className="gift-tab" aria-label="Pick a gift envelope" onClick={() => setGiftOpen(true)}><Icon name="gift" width={16} height={16} /></button>
     {giftOpen && <EnvelopeGift onClose={() => setGiftOpen(false)} />}
     {panel === 'menu' && <NavigationDrawer onClose={close} onGift={() => setGiftOpen(true)} />}
-    {panel === 'search' && <Modal title="Search" onClose={close} side="top"><SearchPanel products={searchProducts} onClose={close} /></Modal>}
+    {panel === 'search' && <Modal title="Search" onClose={close} side="top" className="header-search-dialog"><HeaderSearch products={searchProducts} onClose={close} /></Modal>}
     {panel === 'cart' && <Modal title={`Your bag (${count})`} onClose={close} side="right"><CartContents onClose={close} /></Modal>}
     {quickProduct && <Modal title={quickProduct.title} className="quick-add-dialog" onClose={() => setQuickProduct(null)}><QuickAdd product={quickProduct} onClose={() => setQuickProduct(null)} /></Modal>}
     {toast && <div className="toast" role="status"><Icon name="check" />{toast}</div>}
   </StoreContext.Provider>;
 }
-
-function SearchPanel({ products, onClose }: { products: SearchProduct[]; onClose: () => void }) {
-  const [query, setQuery] = useState('');
-  const matches = query.trim() ? products.filter(p => query.toLowerCase().trim().split(/\s+/).every(w => p.title.toLowerCase().includes(w))).slice(0, 6) : [];
-  return <div className="search-panel"><form action="/search" onSubmit={onClose}><div className="search-field"><Icon name="search" /><input autoFocus name="q" aria-label="Search products" placeholder="What are you looking for?" value={query} onChange={e => setQuery(e.target.value)} /><button className="icon-button" aria-label="Submit search"><Icon name="arrow" /></button></div></form>{!query.trim() ? <div className="trending"><p>Trending searches</p>{['Bras', 'PJ sets', 'Body shapers', 'Lingerie', 'Panties'].map(term => <button key={term} onClick={() => setQuery(term)}>{term}<Icon name="arrow" width={16} height={16} /></button>)}</div> : <div className="search-results">{matches.length ? matches.map(p => <Link href={`/products/${p.handle}`} onClick={onClose} key={p.handle} className="search-result"><Image src={p.image} alt={p.title} width={75} height={95} unoptimized /><span>{p.title}<small>{money(p.price)}</small></span><Icon name="arrow" width={18} height={18} /></Link>) : <p className="muted">No products found. Try a different search.</p>}<Link href={`/search?q=${encodeURIComponent(query)}`} onClick={onClose} className="text-link">View all results <Icon name="arrow" width={18} height={18} /></Link></div>}</div>;
-}
-
 
 export function Price({ variant }: { variant: Variant }) { return <div className="price"><span>{money(variant.price)}</span>{variant.compareAt > variant.price && <s>{money(variant.compareAt)}</s>}</div>; }
 
