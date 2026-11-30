@@ -40,7 +40,7 @@
 .footer-link-group ul[hidden] { display: none; }
 .footer-group-toggle { display: flex; width: 100%; min-height: 52px; align-items: center; justify-content: space-between; padding: 14px 0; font: inherit; text-align: left; }
 .footer-copyright { padding-top: 24px; }
-.store-whatsapp { position: fixed; z-index: 35; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: grid; width: 64px; height: 64px; place-items: center; border: 5px solid var(--brand-tint); border-radius: 50%; background: var(--brand); color: var(--brand-ink); }
+.store-whatsapp { position: fixed; z-index: 35; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: grid; width: 64px; height: 64px; place-items: center; border: 5px solid var(--brand-tint); border-radius: 50%; background: var(--brand); color: var(--brand-button-text); }
 
 .content-page { max-width: 752px; padding-top: 40px; padding-bottom: 80px; }
 .content-page > .breadcrumbs { display: none; }

@@ -31,7 +31,7 @@
 .arrivals-options--size input, .arrivals-options--cup input, .arrivals-options--color input { position: absolute; width: 1px; min-width: 0; height: 1px; opacity: 0; }
 .arrivals-options--size .arrivals-option-count, .arrivals-options--cup .arrivals-option-count, .arrivals-options--color .arrivals-option-count { display: none; }
 .arrivals-option:has(input:checked) { border-color: var(--brand); }
-.arrivals-options--size .arrivals-option:has(input:checked), .arrivals-options--cup .arrivals-option:has(input:checked), .arrivals-options--color .arrivals-option:has(input:checked) { background: var(--brand); color: var(--brand-ink); }
+.arrivals-options--size .arrivals-option:has(input:checked), .arrivals-options--cup .arrivals-option:has(input:checked), .arrivals-options--color .arrivals-option:has(input:checked) { background: var(--brand); color: var(--brand-button-text); }
 .arrivals-option:has(input:focus-visible) { outline: 2px solid var(--rose); outline-offset: 3px; }
 .arrivals-price-filter > p { margin-bottom: 18px; color: #666; font-size: 13px; }
 .arrivals-price-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -44,7 +44,7 @@
 .arrivals-active-filters > button { display: inline-flex; min-height: 34px; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid #ddd; border-radius: 20px; color: #333; font-size: 13px; }
 .arrivals-active-filters > .arrivals-clear-all { padding-inline: 8px; border: 0; border-radius: 0; text-decoration: underline; text-underline-offset: 3px; }
 .arrivals-load-more { display: flex; min-height: 80px; align-items: center; justify-content: center; padding-top: 24px; }
-.arrivals-load-more > button { min-height: 44px; padding: 10px 26px; border: 1px solid var(--brand); border-radius: 4px; background: var(--brand); color: var(--brand-ink); font-size: 14px; }
+.arrivals-load-more > button { min-height: 44px; padding: 10px 26px; border: 1px solid var(--brand); border-radius: 4px; background: var(--brand); color: var(--brand-button-text); font-size: 14px; }
 .arrivals-mobile-filter-groups { flex: 1; padding: 0 20px; overflow-y: auto; }
 .arrivals-mobile-group { padding-block: 16px; border-bottom: 1px solid #ededed; }
 .arrivals-mobile-group > summary { display: flex; min-height: 28px; align-items: center; justify-content: space-between; gap: 20px; font-size: 15px; }

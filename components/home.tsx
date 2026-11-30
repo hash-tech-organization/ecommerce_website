@@ -16,6 +16,11 @@ export function Hero() {
   return <section className="hero" aria-roledescription="carousel" aria-label="Featured collections" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setPaused(false); }} onTouchStart={e => { touch.current = e.touches[0].clientX; }} onTouchEnd={e => { const delta = touch.current - e.changedTouches[0].clientX; if (Math.abs(delta) > 50) change(delta > 0 ? 1 : -1); }}>
     <svg className="hero-copy-shadow-filters" aria-hidden="true" focusable="false">
       <defs>
+        <filter id="hero-cta-white-text" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" colorInterpolationFilters="sRGB">
+          {/* Use the dark lettering as a mask and exclude the button border. */}
+          <feColorMatrix in="SourceGraphic" type="matrix" x=".1" y=".1" width=".8" height=".8" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 -4.5 0 0 1.86" result="whiteText" />
+          <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="whiteText" /></feMerge>
+        </filter>
         {[
           { id: 'hero-bra-copy-shadow-desktop', x: .07, y: .24, width: .37, height: .51, blur: '.0015 .005', offset: .004 },
           { id: 'hero-bra-copy-shadow-mobile', x: .15, y: .09, width: .7, height: .27, blur: '.0038 .003', offset: .003 },

@@ -16,7 +16,7 @@
 .quick-add-options legend { margin-bottom: 10px; font-size: 14px; font-weight: 400; }
 .quick-add-values { display: flex; flex-wrap: wrap; gap: 12px; }
 .quick-add-values button { min-width: 76px; min-height: 46px; padding: 10px 22px; border: 1px solid #ddd; border-radius: 16px; font-size: 14px; line-height: 1.6; }
-.quick-add-values button[aria-pressed='true'] { border-color: var(--brand); background: var(--brand); color: var(--brand-ink); }
+.quick-add-values button[aria-pressed='true'] { border-color: var(--brand); background: var(--brand); color: var(--brand-button-text); }
 .quick-add-values button:disabled { color: #999; text-decoration: line-through; }
 .quick-add-purchase { position: sticky; bottom: -28px; display: flex; gap: 12px; align-items: stretch; margin-top: auto; padding-block: 16px 0; background: #fff; }
 .quick-add-purchase .quantity { flex: 0 0 126px; width: 126px; height: 52px; border: 1px solid #ddd; border-radius: 4px; }

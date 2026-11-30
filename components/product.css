@@ -110,7 +110,7 @@
 .pdp-option-values { display: flex; flex-wrap: wrap; gap: 12px; }
 .pdp-option-values > button { min-width: 92px; min-height: 48px; padding: 12px 24px; border: 1px solid #e5e5e5; border-radius: 16px; background: #fff; color: #171717; box-shadow: 0 1px 3px #00000008; font-size: 14px; font-weight: 500; line-height: 20px; transition: border-color .18s, background-color .18s, color .18s; }
 .pdp-option-values > button:not(:disabled):hover { border-color: #999; }
-.pdp-option-values > button.is-selected { border-color: var(--brand); background: var(--brand); color: var(--brand-ink); }
+.pdp-option-values > button.is-selected { border-color: var(--brand); background: var(--brand); color: var(--brand-button-text); }
 .pdp-option-values > button:disabled { color: #929292; text-decoration: line-through; box-shadow: none; }
 .pdp-color-option .pdp-option-values > button { min-width: 92px; }
 .pdp-size-guide-link { display: inline-flex; min-height: 32px; align-items: center; gap: 6px; margin-top: 28px; padding: 0; color: #252525; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
@@ -118,7 +118,7 @@
 .pdp-checkout-options { margin-top: 40px; }
 .pdp-quantity { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; font-size: 14px; }
 .pdp-quantity .quantity { height: 44px; border-color: #e1e1e1; border-radius: 10px; }
-.pdp-buy-now { border-color: var(--brand); border-radius: 12px; background: var(--brand); color: var(--brand-ink); font-size: 14px; }
+.pdp-buy-now { border-color: var(--brand); border-radius: 12px; background: var(--brand); color: var(--brand-button-text); font-size: 14px; }
 .pdp-buy-now:not(:disabled):hover { border-color: var(--brand-hover); background: var(--brand-hover); }
 .pdp-shipping-note { margin-top: 12px; color: #737373; font-size: 13px; }
 .pdp-perks { display: grid; gap: 13px; margin: 30px 0; }
@@ -128,8 +128,8 @@
 .pdp-help-link { color: #666; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
 
 .pdp-purchase-bar { position: fixed; z-index: 34; bottom: calc(32px + env(safe-area-inset-bottom, 0px)); left: 50%; width: min(380px, calc(100% - 24px)); transform: translateX(-50%); }
-.pdp-purchase-bar > .pdp-purchase-button { width: 100%; min-height: 52px; height: auto; padding: 15px 20px; border-radius: 4px; background: var(--brand); color: var(--brand-ink); font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: 0; text-transform: none; box-shadow: 0 2px 8px #00000005; }
-.pdp-purchase-bar > .pdp-purchase-button[data-needs-selection], .pdp-purchase-bar > .pdp-purchase-button:disabled { background: var(--brand-muted); color: var(--brand-ink); opacity: 1; }
+.pdp-purchase-bar > .pdp-purchase-button { width: 100%; min-height: 52px; height: auto; padding: 15px 20px; border-radius: 4px; background: var(--brand); color: var(--brand-button-text); font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: 0; text-transform: none; box-shadow: 0 2px 8px #00000005; }
+.pdp-purchase-bar > .pdp-purchase-button[data-needs-selection], .pdp-purchase-bar > .pdp-purchase-button:disabled { background: var(--brand-muted); color: var(--brand-button-text); opacity: 1; }
 .pdp-purchase-bar > .pdp-purchase-button:not(:disabled):hover { background: var(--brand-hover); }
 
 .pdp-video-teaser { position: fixed; z-index: 35; right: 16px; bottom: calc(108px + env(safe-area-inset-bottom, 0px)); width: 150px; aspect-ratio: 9 / 16; border-radius: 16px; box-shadow: 0 10px 24px #00000040; }
