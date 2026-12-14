@@ -43,6 +43,26 @@
 .navigation-drawer__list { margin: 0; padding: 0; list-style: none; }
 .navigation-drawer__item { margin: 0; padding: 0; border: 0; }
 
+.navigation-drawer__item > details::details-content {
+  block-size: 0;
+  overflow: clip;
+  opacity: 0;
+  interpolate-size: allow-keywords;
+  transition: block-size .2s ease-in-out, opacity .2s ease-in-out, content-visibility .2s allow-discrete;
+}
+
+.navigation-drawer__item > details[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+@starting-style {
+  .navigation-drawer__item > details[open]::details-content {
+    block-size: 0;
+    opacity: 0;
+  }
+}
+
 .navigation-drawer__row {
   display: flex;
   width: 100%;
@@ -88,4 +108,5 @@
 @media (prefers-reduced-motion: reduce) {
   .navigation-drawer[open], .navigation-drawer::backdrop { animation: none; }
   .navigation-drawer__chevron { transition: none; }
+  .navigation-drawer__item > details::details-content { transition: none; }
 }

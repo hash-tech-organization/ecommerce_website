@@ -11,6 +11,7 @@ import '@/components/trusted-partners.css';
 import './typography.css';
 import './reference-layout.css';
 import '@/components/quick-add.css';
+import './responsive.css';
 
 export const metadata: Metadata = {
   title: { default: 'Veloura | Lingerie, Nightwear & Everyday Comfort', template: '%s | Veloura' },
